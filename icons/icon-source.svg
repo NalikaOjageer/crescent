@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <filter id="wash" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.008" numOctaves="3" seed="11" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="70" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feGaussianBlur in="d" stdDeviation="5"/>
+    </filter>
+    <filter id="ink" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.25" numOctaves="1" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+
+  <!-- Cream paper -->
+  <rect width="1024" height="1024" fill="#FFF8F0"/>
+
+  <!-- Watercolour washes: blush bottom-left, lavender top-right, peach -->
+  <g filter="url(#wash)">
+    <path fill="#E99AA7" opacity=".45" d="M-60 1084 C-80 820 60 700 210 740 C250 600 420 560 520 660 C600 600 720 640 720 760 C800 760 860 860 840 1084 Z"/>
+    <path fill="#EE9C80" opacity=".35" d="M-60 1084 C-40 900 120 860 230 900 C300 800 460 820 500 920 C580 900 640 980 620 1084 Z"/>
+    <path fill="#A59CD2" opacity=".42" d="M1084 -60 C840 -80 700 40 740 170 C620 200 600 330 700 390 C680 470 780 520 860 480 C900 560 1000 560 1084 520 Z"/>
+    <path fill="#A59CD2" opacity=".28" d="M1084 -60 C900 -40 860 80 900 160 C840 210 860 300 940 310 C960 380 1040 380 1084 360 Z"/>
+  </g>
+  <!-- Paint splatter -->
+  <g fill="#E99AA7" opacity=".55"><circle cx="160" cy="640" r="12"/><circle cx="96" cy="700" r="7"/><circle cx="300" cy="610" r="6"/></g>
+  <g fill="#A59CD2" opacity=".55"><circle cx="700" cy="120" r="9"/><circle cx="660" cy="200" r="6"/><circle cx="930" cy="560" r="10"/></g>
+
+  <g filter="url(#ink)" stroke="#5E4B4B" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Sleepy crescent moon -->
+    <path fill="#F8D97A" stroke-width="18" d="M560 170 C380 190 270 350 290 530 C312 730 500 860 690 830 C780 816 850 770 890 700 C800 740 690 730 610 670 C500 590 460 460 490 350 C510 270 530 215 560 170 Z"/>
+    <!-- Closed eyes, smile and cheeks -->
+    <!-- Eyes: happy closed arcs that curve up, with a little lash -->
+    <path fill="none" stroke-width="13" d="M344 508 q20 -18 40 0 M428 536 q20 -18 40 0"/>
+    <path fill="none" stroke-width="9" d="M344 508 l-10 6 M468 536 l10 6"/>
+    <!-- Mouth: a small open smile -->
+    <path fill="#5E4B4B" stroke-width="10" d="M396 584 q20 30 42 0 z"/>
+    <ellipse cx="418" cy="598" rx="9" ry="5" fill="#F2A5A5" stroke="none"/>
+    <ellipse cx="340" cy="562" rx="30" ry="18" fill="#F2A5A5" stroke="none" opacity=".75"/>
+    <ellipse cx="478" cy="594" rx="30" ry="18" fill="#F2A5A5" stroke="none" opacity=".75"/>
+
+    <!-- Stars -->
+    <path fill="#F8D97A" stroke-width="14" d="M760 300 l22 45 50 7 -36 35 9 50 -45 -24 -45 24 9 -50 -36 -35 50 -7 Z"/>
+    <path fill="#F8D97A" stroke-width="12" d="M240 230 l15 30 33 5 -24 23 6 33 -30 -16 -30 16 6 -33 -24 -23 33 -5 Z"/>
+    <!-- Sparkles -->
+    <path fill="none" stroke-width="12" d="M860 520 Q860 560 900 560 Q860 560 860 600 Q860 560 820 560 Q860 560 860 520 Z"/>
+    <path fill="none" stroke-width="10" d="M190 420 Q190 446 216 446 Q190 446 190 472 Q190 446 164 446 Q190 446 190 420 Z"/>
+    <!-- Little heart -->
+    <path fill="#F2A5A5" stroke-width="12" d="M200 900 C160 872 154 842 170 828 C182 818 196 824 200 838 C204 824 218 818 230 828 C246 842 240 872 200 900 Z"/>
+  </g>
+  <!-- Paper grain -->
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="2"/><feColorMatrix values="0 0 0 0 .37  0 0 0 0 .29  0 0 0 0 .29  0 0 0 .5 0"/></filter>
+  <rect width="1024" height="1024" filter="url(#grain)" opacity=".12"/>
+  <!-- Ink dots -->
+  <g fill="#5E4B4B"><circle cx="660" cy="420" r="8"/><circle cx="910" cy="420" r="7"/><circle cx="330" cy="150" r="7"/><circle cx="700" cy="930" r="7"/></g>
+</svg>

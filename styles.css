@@ -258,6 +258,18 @@ button:disabled { opacity: .5; }
 .i-pinkfill { fill: var(--blush); fill-opacity: .8; }
 .i-bubble { fill: var(--paper); fill-opacity: .6; }
 .i-blush { fill: var(--blush); opacity: .55; }
+.i-mouth { stroke: var(--ink-line); stroke-width: 1; stroke-linejoin: round; }
+.i-mouth.i-dark { stroke: #5E4B4B; }
+.i-tongue { fill: var(--blush); }
+/* The bottle and diaper look the same at night as by day (cream with dark ink). */
+@media (prefers-color-scheme: dark) {
+  .keep-light { --paper: #FFFCF6; --ink-line: #5E4B4B; --milk: #FFF1DE; --blush: #F2A5A5; }
+  /* Solid versions of the daytime see-through colours, so the dark card doesn't show through */
+  .keep-light .i-tint { fill-opacity: 1; }
+  .keep-light.k-feed { --tint-mid: #F5C9B8; }
+  .keep-light.k-diaper { --tint-mid: #C9D7E5; }
+  .keep-light.k-growth { --tint-mid: #B3CDA9; }
+}
 @media (prefers-color-scheme: dark) { .stat:first-child { color: var(--ink); } }
 
 /* ---------- Quick-add tiles ---------- */

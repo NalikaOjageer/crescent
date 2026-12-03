@@ -82,14 +82,17 @@ const dots = (...pts) => pts.map(([x, y, r = 1.6]) => `<circle class="i-dot" cx=
 // A kawaii face: two eyes (dots, or sleepy arcs), a small smile and pink cheeks.
 // onLight: the face sits on a light shape (moon, star, heart), so it keeps
 // dark ink even at night.
-const face = (x, y, { gap = 7, sleepy = false, size = 1, onLight = false } = {}) => {
+const face = (x, y, { gap = 7, sleepy = false, size = 1, onLight = false, scale = 1.5 } = {}) => {
   const e = gap / 2;
   const ink = onLight ? ' i-dark' : '';
   const eyes = sleepy
-    ? `<path class="i-line${ink}" d="M${x - e - 2} ${y} q2 2 4 0 M${x + e - 2} ${y} q2 2 4 0"/>`
+    ? `<path class="i-line${ink}" d="M${x - e - 2} ${y + 1} q2 -2 4 0 M${x + e - 2} ${y + 1} q2 -2 4 0"/>`
     : `<circle class="i-dot${ink}" cx="${x - e}" cy="${y}" r="${1.3 * size}"/><circle class="i-dot${ink}" cx="${x + e}" cy="${y}" r="${1.3 * size}"/>`;
-  return `${eyes}<path class="i-line${ink}" d="M${x - 2.2} ${y + 3} q2.2 2.4 4.4 0"/>
-    <ellipse class="i-blush" cx="${x - e - 3.5}" cy="${y + 3.2}" rx="2.6" ry="1.6"/><ellipse class="i-blush" cx="${x + e + 3.5}" cy="${y + 3.2}" rx="2.6" ry="1.6"/>`;
+  // Every face has the same small open smile with a pink tongue (as on the app icon).
+  const mouth = `<path class="i-dot${ink} i-mouth" d="M${x - 2.6} ${y + 2.6} q2.6 4 5.2 0 z"/>
+    <ellipse class="i-tongue" cx="${x}" cy="${y + 4.3}" rx="1.3" ry=".75"/>`;
+  return `<g transform="translate(${x} ${y}) scale(${scale}) translate(${-x} ${-y})">${eyes}${mouth}
+    <ellipse class="i-blush" cx="${x - e - 3.5}" cy="${y + 3.2}" rx="2.6" ry="1.6"/><ellipse class="i-blush" cx="${x + e + 3.5}" cy="${y + 3.2}" rx="2.6" ry="1.6"/></g>`;
 };
 // A little sprig with leaves and a five-petal flower.
 const sprig = (x, y) => `<g transform="translate(${x} ${y})">
@@ -101,22 +104,22 @@ const sprig = (x, y) => `<g transform="translate(${x} ${y})">
 
 const SCENES = {
   // A smiling baby bottle
-  feed: `<g transform="translate(252 84) scale(1.18) rotate(12) translate(-252 -84)">
+  feed: `<g class="keep-light k-feed" transform="translate(252 84) scale(1.18) rotate(12) translate(-252 -84)">
       <path class="i-line i-paper" d="M246 46 C246 38 258 38 258 46 L259 52 H245 Z"/>
       <rect class="i-line i-tint" x="240" y="52" width="24" height="9" rx="3"/>
       <rect class="i-line i-paper" x="238" y="61" width="28" height="54" rx="10"/>
       <path class="i-milk" d="M238.8 88 H265.2 V105 a9.2 9.2 0 0 1 -9.2 9.2 h-8 a9.2 9.2 0 0 1 -9.2 -9.2 Z"/>
       <path class="i-line" d="M238 88 H266 M241 72 h5 M241 79 h5"/>
-      <g>${face(252, 96)}</g></g>
+      <g>${face(252, 95, { scale: 1.3 })}</g></g>
     ${heart(210, 64)}${heart(296, 58, .8)}${sparkle(222, 40)}${sparkle(300, 92, 4)}${dots([280, 40], [204, 92, 1.3], [312, 74, 1.2])}
     ${sprig(176, 132)}`,
 
   // A happy diaper with soap bubbles
-  diaper: `<path class="i-line i-paper" d="M212 66 H292 V78 C282 82 274 90 270 102 C266 112 260 116 252 116 C244 116 238 112 234 102 C230 90 222 82 212 78 Z"/>
+  diaper: `<g class="keep-light k-diaper"><path class="i-line i-paper" d="M212 66 H292 V78 C282 82 274 90 270 102 C266 112 260 116 252 116 C244 116 238 112 234 102 C230 90 222 82 212 78 Z"/>
     <path class="i-line" d="M212 74 H292"/>
     <path class="i-line" d="M222 80 C230 86 234 94 236 102 M282 80 C274 86 270 94 268 102" stroke-dasharray="2 3"/>
     <rect class="i-line i-tint" x="206" y="66" width="11" height="10" rx="3"/><rect class="i-line i-tint" x="287" y="66" width="11" height="10" rx="3"/>
-    ${face(252, 90, { gap: 10 })}
+    ${face(252, 90, { gap: 10, scale: 1.6 })}</g>
     <circle class="i-line i-bubble" cx="196" cy="62" r="9"/><path class="i-line" d="M191 58 q2 -3 5 -3"/>
     <circle class="i-line i-bubble" cx="214" cy="42" r="5.5"/><circle class="i-line i-bubble" cx="300" cy="52" r="7"/><path class="i-line" d="M296 49 q1.5 -2.5 4 -2.5"/>
     <circle class="i-line i-bubble" cx="282" cy="34" r="3.5"/>
@@ -124,7 +127,7 @@ const SCENES = {
 
   // A sleepy crescent moon with stars
   sleep: `<path class="i-line i-sun" d="M258 42 C232 46 220 72 230 96 C240 118 268 124 288 110 C264 114 246 98 246 78 C246 62 252 50 258 42 Z"/>
-    ${face(239, 88, { gap: 6, sleepy: true, onLight: true })}
+    ${face(239, 87, { gap: 6, sleepy: true, onLight: true, scale: 1.35 })}
     <path class="i-line i-star" d="M290 52 l2.4 5 5.4 .8 -3.9 3.8 .9 5.4 -4.8 -2.6 -4.8 2.6 .9 -5.4 -3.9 -3.8 5.4 -.8 Z"/>
     <path class="i-line i-star" d="M206 52 l1.6 3.4 3.7 .5 -2.7 2.6 .6 3.7 -3.2 -1.8 -3.2 1.8 .6 -3.7 -2.7 -2.6 3.7 -.5 Z"/>
     <path class="i-line" d="M296 82 h7 l-7 8 h7 M306 70 h5 l-5 6 h5"/>
@@ -133,7 +136,7 @@ const SCENES = {
 
   // A beaming star for her firsts
   firsts: `<path class="i-line i-star" d="M252 42 l11 22.4 24.6 3.6 -17.8 17.4 4.2 24.6 -22 -11.6 -22 11.6 4.2 -24.6 -17.8 -17.4 24.6 -3.6 Z"/>
-    ${face(252, 80, { gap: 9, onLight: true })}
+    ${face(252, 79, { gap: 9, onLight: true, scale: 1.6 })}
     ${sparkle(212, 46)}${sparkle(300, 46, 4)}${sparkle(292, 108, 3.5)}${heart(206, 96)}${dots([226, 30], [312, 72, 1.3], [200, 72, 1.2])}
     ${sprig(176, 134)}`,
 
@@ -141,13 +144,13 @@ const SCENES = {
   growth: `<path class="i-line" d="M252 92 C252 78 250 66 252 54"/>
     <path class="i-line i-leaf" d="M252 70 C240 70 230 62 228 52 C240 52 250 58 252 70 Z"/>
     <path class="i-line i-leaf" d="M252 58 C262 58 272 50 274 40 C262 40 254 46 252 58 Z"/>
-    <path class="i-line i-tint" d="M226 92 H278 L272 124 H232 Z"/><path class="i-line" d="M224 92 H280"/>
-    ${face(252, 106, { gap: 10 })}
+    <g class="keep-light k-growth"><path class="i-line i-tint" d="M226 92 H278 L272 124 H232 Z"/><path class="i-line" d="M224 92 H280"/>
+    ${face(252, 105, { gap: 10, scale: 1.5 })}</g>
     ${sparkle(214, 50)}${sparkle(294, 70, 4)}${heart(296, 104, .8)}${dots([232, 36], [306, 50, 1.3], [208, 110, 1.2])}`,
 
   // A heart wearing a plaster
   health: `<path class="i-line i-pinkfill" d="M252 124 C220 104 212 84 220 70 C228 56 246 58 252 72 C258 58 276 56 284 70 C292 84 284 104 252 124 Z"/>
-    ${face(252, 92, { gap: 12, onLight: true })}
+    ${face(252, 90, { gap: 12, onLight: true, scale: 1.6 })}
     <g transform="rotate(-28 270 72)"><rect class="i-line i-paper" x="258" y="66" width="26" height="10" rx="5"/><rect class="i-tint" x="267" y="67" width="8" height="8" opacity=".7"/></g>
     ${sparkle(212, 52)}${sparkle(302, 56, 4)}${heart(306, 100, .8)}${dots([230, 40], [198, 96, 1.3], [290, 36, 1.2])}`,
 };

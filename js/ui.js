@@ -94,14 +94,6 @@ const face = (x, y, { gap = 7, sleepy = false, size = 1, onLight = false, scale 
   return `<g transform="translate(${x} ${y}) scale(${scale}) translate(${-x} ${-y})">${eyes}${mouth}
     <ellipse class="i-blush" cx="${x - e - 3.5}" cy="${y + 3.2}" rx="2.6" ry="1.6"/><ellipse class="i-blush" cx="${x + e + 3.5}" cy="${y + 3.2}" rx="2.6" ry="1.6"/></g>`;
 };
-// A little sprig with leaves and a five-petal flower.
-const sprig = (x, y) => `<g transform="translate(${x} ${y})">
-  <path class="i-line" d="M0 0 C6 -6 10 -14 12 -24"/>
-  <path class="i-line i-leaf" d="M4 -8 C-2 -10 -6 -14 -6 -18 C0 -17 3 -13 4 -8 Z"/>
-  <path class="i-line i-leaf" d="M9 -16 C15 -17 18 -21 19 -25 C13 -25 10 -21 9 -16 Z"/>
-  <g transform="translate(12 -28)">${[0, 72, 144, 216, 288].map((a) => `<circle class="i-line i-paper" cx="0" cy="-3.6" r="3" transform="rotate(${a})"/>`).join('')}
-  <circle class="i-sun" r="2"/></g></g>`;
-
 const SCENES = {
   // A smiling baby bottle
   feed: `<g class="keep-light k-feed" transform="translate(252 84) scale(1.18) rotate(12) translate(-252 -84)">
@@ -111,8 +103,7 @@ const SCENES = {
       <path class="i-milk" d="M238.8 88 H265.2 V105 a9.2 9.2 0 0 1 -9.2 9.2 h-8 a9.2 9.2 0 0 1 -9.2 -9.2 Z"/>
       <path class="i-line" d="M238 88 H266 M241 72 h5 M241 79 h5"/>
       <g>${face(252, 95, { scale: 1.3 })}</g></g>
-    ${heart(210, 64)}${heart(296, 58, .8)}${sparkle(222, 40)}${sparkle(300, 92, 4)}${dots([280, 40], [204, 92, 1.3], [312, 74, 1.2])}
-    ${sprig(176, 132)}`,
+    ${heart(210, 64)}${heart(296, 58, .8)}${sparkle(222, 40)}${sparkle(300, 92, 4)}${dots([280, 40], [204, 92, 1.3], [312, 74, 1.2])}`,
 
   // A happy diaper with soap bubbles
   diaper: `<g class="keep-light k-diaper"><path class="i-line i-paper" d="M212 66 H292 V78 C282 82 274 90 270 102 C266 112 260 116 252 116 C244 116 238 112 234 102 C230 90 222 82 212 78 Z"/>
@@ -131,14 +122,12 @@ const SCENES = {
     <path class="i-line i-star" d="M290 52 l2.4 5 5.4 .8 -3.9 3.8 .9 5.4 -4.8 -2.6 -4.8 2.6 .9 -5.4 -3.9 -3.8 5.4 -.8 Z"/>
     <path class="i-line i-star" d="M206 52 l1.6 3.4 3.7 .5 -2.7 2.6 .6 3.7 -3.2 -1.8 -3.2 1.8 .6 -3.7 -2.7 -2.6 3.7 -.5 Z"/>
     <path class="i-line" d="M296 82 h7 l-7 8 h7 M306 70 h5 l-5 6 h5"/>
-    ${sparkle(222, 34, 4)}${sparkle(312, 106, 4)}${heart(200, 98, .8)}${dots([276, 34], [214, 118, 1.3], [306, 40, 1.2])}
-    ${sprig(282, 134)}`,
+    ${sparkle(222, 34, 4)}${sparkle(312, 106, 4)}${heart(200, 98, .8)}${dots([276, 34], [214, 118, 1.3], [306, 40, 1.2])}`,
 
   // A beaming star for her firsts
   firsts: `<path class="i-line i-star" d="M252 42 l11 22.4 24.6 3.6 -17.8 17.4 4.2 24.6 -22 -11.6 -22 11.6 4.2 -24.6 -17.8 -17.4 24.6 -3.6 Z"/>
     ${face(252, 79, { gap: 9, onLight: true, scale: 1.6 })}
-    ${sparkle(212, 46)}${sparkle(300, 46, 4)}${sparkle(292, 108, 3.5)}${heart(206, 96)}${dots([226, 30], [312, 72, 1.3], [200, 72, 1.2])}
-    ${sprig(176, 134)}`,
+    ${sparkle(212, 46)}${sparkle(300, 46, 4)}${sparkle(292, 108, 3.5)}${heart(206, 96)}${dots([226, 30], [312, 72, 1.3], [200, 72, 1.2])}`,
 
   // A sprout in a smiling pot
   growth: `<path class="i-line" d="M252 92 C252 78 250 66 252 54"/>

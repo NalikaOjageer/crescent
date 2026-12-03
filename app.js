@@ -10,6 +10,7 @@ import { tab as feed } from './js/feed.js';
 import { tab as diaper } from './js/diaper.js';
 import { tab as sleep } from './js/sleep.js';
 import { tab as firsts } from './js/firsts.js';
+import { openNaraImport } from './js/nara.js';
 
 // On your Mac the app talks to the test project; show that clearly.
 if (IS_TEST) document.body.append(h('div', { class: 'test-badge' }, 'Test data'));
@@ -289,9 +290,17 @@ function openSettings() {
     ],
   );
 
+  // One-time Nara import: only shown until it has been done.
+  const nara = state.family.nara_imported_at ? null : h('div', { class: 'settings-section' },
+    h('label', {}, 'Import from Nara (one time)'),
+    h('p', { class: 'small muted' }, 'Bring your feeds, diapers, sleep, firsts, growth and health history over from Nara.'),
+    h('div', { class: 'actions' },
+      h('button', { class: 'btn-secondary', type: 'button', onclick: openNaraImport }, 'Import from Nara')));
+
   openSheet('Settings',
     form,
     family,
+    nara,
     h('div', { class: 'actions stack' },
       h('p', { class: 'small muted', style: 'text-align:center' }, `Signed in as ${state.session.user.email}`),
       h('button', { class: 'btn-secondary', type: 'button', onclick: async () => { closeSheet(); await db.auth.signOut(); } }, 'Sign out'),

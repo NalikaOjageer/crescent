@@ -11,7 +11,7 @@ export const db = configured
 export const state = {
   session: null,
   me: null,          // my family_members row
-  family: null,      // { id, name, invite_code }
+  family: null,      // { id, name, invite_code, nara_imported_at }
   members: [],       // everyone in the family
   child: null,       // { id, name, birth_date }
 };
@@ -32,7 +32,7 @@ export async function loadFamily() {
   const fid = state.me.family_id;
   state.members = members.filter((m) => m.family_id === fid);
   const [families, children] = await Promise.all([
-    must(db.from('families').select('id, name, invite_code').eq('id', fid)),
+    must(db.from('families').select('id, name, invite_code, nara_imported_at').eq('id', fid)),
     must(db.from('children').select('id, name, birth_date').eq('family_id', fid).order('created_at')),
   ]);
   state.family = families[0];

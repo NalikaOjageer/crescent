@@ -39,6 +39,7 @@ logs            id, family_id, child_id → children (same family),
                 details (json), note, logged_by, source, source_key,
                 created_at, updated_at
 ```
+`families.nara_imported_at` records when the one-time Nara import finished. Milestones also have `source` / `source_key` so imported firsts can't be added twice.
 
 `details` per kind:
 
@@ -50,6 +51,9 @@ logs            id, family_id, child_id → children (same family),
 | pump | `ml` (duration = ended_at − started_at) |
 | diaper | `type` (wet / dirty / both / dry), `color`, `texture`, `rash`, `blowout` |
 | sleep | `type` (nap / night) |
+| growth | `weight_kg`, `height_cm`, `head_cm` |
+| medicine / vaccine | `name` |
+| temperature | `c` (°C) |
 
 ## Built
 - **Baby Firsts** (version 1): timeline grouped by age band, age at each first, who logged it.
@@ -60,7 +64,10 @@ logs            id, family_id, child_id → children (same family),
   - **Sleep:** nap and night sleep timers shared between both phones, past sleeps
   - Each tab: summary boxes, entries by day with daily totals, last 7 days with "Show older", edit and delete
 
+- **Nara import** (one time, Settings): reads Nara's CSV on the phone, converts each entry, and sends batches to `import_nara()`, which re-checks the family, skips anything already imported (Nara's own id), and refuses once `finish_nara_import()` has run. Routine entries and photo attachments are left out. Nara doesn't label sleeps, so a sleep starting 19:00–06:00 (or after 18:00 and 3h+) counts as night. Growth and health entries are imported now and appear when those tabs arrive. Tested on crescent-test: batches, repeats skipped, oversized batch refused, outsider can only import into their own family, the lock can't be undone from the app, logged-out visitors refused.
+
 ## Next
-- **Release B:** Growth (weight, height, head, with charts) and Health (medicine, temperature, symptoms, doctor visits, vaccines) tabs, plus the one-time Nara import (Routine entries and photos are skipped)
+- **Redesign** of the look and feel
+- **Release B:** Growth (weight, height, head, with charts) and Health (medicine, temperature, symptoms, doctor visits, vaccines) tabs
 - **Release C:** forgot / change password, backup download, pin the Supabase library version and serve it from the site
 - Later: photos on firsts, live sync (Supabase Realtime)

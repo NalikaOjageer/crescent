@@ -24,6 +24,7 @@ Run each file once, in order, in **Supabase → SQL Editor → New query → Run
 
 1. `supabase/schema.sql` — families, members, children, milestones and their security rules
 2. `supabase/002_logs.sql` — the `logs` table for feeds, diapers and sleep (later growth and health)
+3. `supabase/003_nara_import.sql` — the one-time import from Nara
 
 ## Trying changes on your Mac
 
@@ -60,6 +61,7 @@ js/feed.js             Feed tab (bottle, breastfeed timer, solids, pumping)
 js/diaper.js           Diaper tab
 js/sleep.js            Sleep tab
 js/firsts.js           Baby Firsts tab (milestones)
+js/nara.js             one-time import of Nara's CSV export (Settings)
 styles.css             look and feel (light + dark mode)
 config.js              Supabase URL + publishable key (real and test)
 sw.js                  service worker (fast start, home-screen app)

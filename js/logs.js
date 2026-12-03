@@ -13,14 +13,23 @@ const COLUMNS = 'id, kind, started_at, ended_at, details, note, logged_by';
 export async function loadLogs(kinds, days) {
   const from = startOfDay();
   from.setDate(from.getDate() - (days - 1));
-  return must(
-    db.from('logs').select(COLUMNS)
-      .eq('child_id', state.child.id)
-      .in('kind', kinds)
-      // Only sleeps and breastfeeds have timers; a missing end time means "still running".
-      .or(`started_at.gte."${from.toISOString()}",and(ended_at.is.null,kind.in.(sleep,breast))`)
-      .order('started_at', { ascending: false })
-  );
+  // Supabase sends at most 1000 rows per request, so fetch page by page.
+  const PAGE = 1000;
+  const all = [];
+  for (let offset = 0; ; offset += PAGE) {
+    const page = await must(
+      db.from('logs').select(COLUMNS)
+        .eq('child_id', state.child.id)
+        .in('kind', kinds)
+        // Only sleeps and breastfeeds have timers; a missing end time means "still running".
+        .or(`started_at.gte."${from.toISOString()}",and(ended_at.is.null,kind.in.(sleep,breast))`)
+        .order('started_at', { ascending: false })
+        .order('id')
+        .range(offset, offset + PAGE - 1)
+    );
+    all.push(...page);
+    if (page.length < PAGE) return all;
+  }
 }
 
 export async function addLog(kind, { started_at = new Date(), ended_at = null, details = {}, note = null } = {}) {

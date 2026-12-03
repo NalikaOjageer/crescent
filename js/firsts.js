@@ -2,7 +2,7 @@
 import { h, icons, openSheet, sheetForm } from './ui.js';
 import { db, state, must, nameFor } from './store.js';
 import { todayISO, formatDate, formatAge, ageGroup, relativeDays } from './dates.js';
-import { done } from './logs.js';
+import { done, stats } from './logs.js';
 
 let milestones = [];
 
@@ -46,10 +46,10 @@ function render() {
   }
 
   return h('div', {},
-    h('div', { class: 'stats' },
-      h('div', { class: 'stat' }, h('b', {}, list.length), h('span', {}, list.length === 1 ? 'first' : 'firsts')),
-      h('div', { class: 'stat' }, h('b', {}, thisMonth), h('span', {}, 'this month')),
-      h('div', { class: 'stat' }, h('b', {}, relativeDays(list[0].achieved_on)), h('span', {}, 'latest')),
+    stats(
+      [list.length, list.length === 1 ? 'first' : 'firsts'],
+      [thisMonth, 'this month'],
+      [relativeDays(list[0].achieved_on), 'latest'],
     ),
     add,
     [...groups].map(([title, items]) => [

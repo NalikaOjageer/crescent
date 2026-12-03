@@ -1,7 +1,7 @@
 // Service worker: makes the app open instantly and work as a home-screen app.
 // It only caches the app's own files. Your milestone data is NOT cached here.
 // Bump VERSION whenever you deploy changes so phones pick up the new files.
-const VERSION = 'v4';
+const VERSION = 'v5';
 const CACHE = `crescent-${VERSION}`;
 const SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'config.js', 'manifest.webmanifest',
   'js/ui.js', 'js/dates.js', 'js/store.js', 'js/logs.js',

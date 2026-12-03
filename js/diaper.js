@@ -38,7 +38,8 @@ function render() {
       [today.filter(isDirty).length, 'dirty today'],
     ),
     h('div', { class: 'big-buttons' }, TYPES.map(([type, label]) =>
-      h('button', { type: 'button', onclick: (e) => { e.currentTarget.disabled = true; quickLog(type); } }, label))),
+      h('button', { type: 'button', onclick: (e) => { e.currentTarget.disabled = true; quickLog(type); } },
+        h('span', { html: icons[type === 'wet' ? 'droplet' : type] }), label))),
     h('p', { class: 'small muted hint' }, 'One tap logs it now. Tap an entry below to change the time or add details.'),
     dayList({
       items,

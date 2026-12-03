@@ -1,7 +1,7 @@
 // Everything the Feed, Diaper and Sleep tabs share: loading and saving
 // rows in the "logs" table, the list grouped by day, and running timers.
 import { db, state, must, nameFor, app } from './store.js';
-import { h, closeSheet, toast, friendly } from './ui.js';
+import { h, closeSheet, toast, friendly, heroArt } from './ui.js';
 import { isoDay, startOfDay, dayLabel, formatTime, formatClock, toLocalInput, fromLocalInput } from './dates.js';
 
 const COLUMNS = 'id, kind, started_at, ended_at, details, note, logged_by';
@@ -149,10 +149,12 @@ export function dayList({ items, row, onOpen, dayTotal, onMore, emptyText }) {
   );
 }
 
-/** Small summary boxes at the top of a tab. */
+/** Summary at the top of a tab: a big card with a little landscape, then two small cards. */
 export const stats = (...items) =>
-  h('div', { class: 'stats' }, items.map(([value, label]) =>
-    h('div', { class: 'stat' }, h('b', {}, value), h('span', {}, label))));
+  h('div', { class: 'stats' }, items.map(([value, label], i) =>
+    h('div', { class: 'stat' },
+      i === 0 ? h('div', { class: 'hero-art', html: heroArt() }) : null,
+      h('b', {}, value), h('span', {}, label))));
 
 /** Quick-add buttons under the summary. */
 export const quickRow = (...buttons) =>

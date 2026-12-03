@@ -171,16 +171,29 @@ function renderOnboarding(which = 'create') {
 // Main screen: header, the current tab, and the tab bar
 // ---------------------------------------------------------------------
 
+function greeting() {
+  const hr = new Date().getHours();
+  const part = hr < 5 ? 'Hello' : hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening';
+  return state.me?.display_name ? `${part}, ${state.me.display_name}` : part;
+}
+
 function header(t) {
   const child = state.child;
   const ageNow = child?.birth_date ? formatAge(child.birth_date, todayISO()) : null;
-  return h('div', { class: 'topbar' },
-    h('div', { class: 'child-head' },
-      h('div', { class: 'eyebrow' }, t.label),
-      h('h1', {}, child ? child.name : 'Your little one'),
-      ageNow ? h('p', { class: 'age' }, `${ageNow} old`) : null,
+  document.body.dataset.tab = t.id; // sets the section colour
+  return h('div', {},
+    h('div', { class: 'topbar' },
+      h('div', { class: 'child-head' },
+        h('div', { class: 'avatar', 'aria-hidden': 'true' }, (child?.name || '?').trim().charAt(0).toUpperCase()),
+        h('div', {},
+          h('div', { class: 'eyebrow' }, greeting()),
+          h('h1', {}, child ? child.name : 'Your little one'),
+          ageNow ? h('p', { class: 'age' }, `${ageNow} old`) : null,
+        ),
+      ),
+      h('button', { class: 'icon-btn', 'aria-label': 'Settings', html: icons.gear, onclick: openSettings }),
     ),
-    h('button', { class: 'icon-btn', 'aria-label': 'Settings', html: icons.gear, onclick: openSettings }),
+    h('h2', { class: 'page-title' }, t.label),
   );
 }
 
